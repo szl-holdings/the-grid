@@ -32,6 +32,10 @@ Proof: [a11oy.net](https://a11oy.net)
 
 # The Grid · Interactive Exhibit
 <!-- HOLO3D:v1 -->
+## Scope and data boundary
+
+The Grid is an isometric extraction browser game served by a Docker Space. The excerpt does not state a non-clinical, no PHI, no patient data, or synthetic-only data boundary; clinical use and data acceptance restrictions are UNKNOWN.
+
 ## SZL Holo-Stats 3D
 
 ![SZL Holo-Stats 3D](assets/holo_stats_3d.svg)
@@ -120,3 +124,11 @@ Estate on Hugging Face: models, datasets and Spaces are published under the [SZL
 ## Governance provenance
 
 Governed asset of the SZLHOLDINGS estate (szl governance program, measured-truth doctrine); provenance receipts are published under github.com/szl-holdings governance repositories.
+
+## What this is NOT
+
+- It is not a kernel, a11oy, or Λ; `winner=null`, and no model capability or Λ result is claimed.
+- Game mechanics and in-world language do not establish a kernel result or a qualified A11oy product.
+- The static health endpoint confirms server liveness only; browser acceptance and publication evidence are separate.
+- The repository does not treat organization membership or a token as proof that provider existence, publication, runtime health, or browser acceptance passed.
+- Hosting the exhibit on a-11-oy.com or a11oy.net and hijacking an unrelated Space are prohibited.
