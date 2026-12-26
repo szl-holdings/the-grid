@@ -12,6 +12,10 @@ updates:
     open-pull-requests-limit: 5
     groups:
       github_actions:
+        # The canonical A11oy publisher rejects other callers. Keep publisher
+        # upgrades separate so the publication contract can vet each revision.
+        exclude-patterns:
+          - "szl-holdings/.github/.github/workflows/reusable-hf-deploy.yml"
         patterns:
           - "*"
 
