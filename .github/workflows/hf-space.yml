@@ -144,7 +144,7 @@ jobs:
   deploy:
     name: Deploy exact source and attest live Space
     needs: credential
-    uses: szl-holdings/.github/.github/workflows/reusable-hf-deploy.yml@0d8b6d2f2f4296ba95d21fcb11d279313fded790
+    uses: szl-holdings/.github/.github/workflows/reusable-hf-deploy-the-grid.yml@d82ce3a70de2f7194b127c761be4a15c0e1da2d5
     with:
       hf-repo: SZLHOLDINGS/the-grid
       ref: ${{ github.sha }}

@@ -27,7 +27,7 @@ PRESENTATION = ROOT / "publishing" / "hf-space-card-presentation.v1.json"
 
 SPACE_ID = "SZLHOLDINGS/the-grid"
 SOURCE_URL = "https://github.com/szl-holdings/the-grid"
-REUSABLE = "szl-holdings/.github/.github/workflows/reusable-hf-deploy.yml"
+REUSABLE = "szl-holdings/.github/.github/workflows/reusable-hf-deploy-the-grid.yml"
 LOCK_GROUP = f"hf-write/space/{SPACE_ID}"
 # Hugging Face Space card colors (huggingface.co/docs/hub/spaces-config-reference).
 HF_CARD_COLORS = {"red", "yellow", "green", "blue", "indigo", "purple", "pink", "gray"}
@@ -153,6 +153,11 @@ class DeployWorkflowContract(unittest.TestCase):
         self.assertRegex(self.job["uses"], rf"^{re.escape(REUSABLE)}@[0-9a-f]{{40}}$")
         presentation = json.loads(PRESENTATION.read_text(encoding="utf-8"))
         self.assertEqual(presentation["cards"][0]["publisher_reusable"], self.job["uses"])
+
+    def test_dedicated_publisher_updates_are_reviewed_separately(self) -> None:
+        config = yaml.safe_load((ROOT / ".github" / "dependabot.yml").read_text(encoding="utf-8"))
+        actions = next(item for item in config["updates"] if item["package-ecosystem"] == "github-actions")
+        self.assertIn(REUSABLE, actions["groups"]["github_actions"]["exclude-patterns"])
 
     def test_targets_the_canonical_space_from_the_exact_main_tip(self) -> None:
         self.assertEqual(self.inputs["hf-repo"], SPACE_ID)
