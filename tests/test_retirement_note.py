@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import ast
 import os
-import re
+import runpy
 import subprocess
 import unittest
 from pathlib import Path
@@ -25,15 +25,12 @@ ROOT = Path(__file__).resolve().parents[1]
 NOTE = ROOT / "PAYLOAD-01-ALIGN-PUSH.md"
 DEPLOY_WORKFLOW = ROOT / ".github" / "workflows" / "hf-space.yml"
 DEPLOYER_REL = Path(".github") / "scripts" / "hf_deploy_from_dockerfile.py"
-PIN = re.compile(r"reusable-hf-deploy\.yml@([0-9a-f]{40})")
 ROW_KEY = "Expected-parent guard"
 
 
 def pinned_sha() -> str:
-    pins = PIN.findall(DEPLOY_WORKFLOW.read_text(encoding="utf-8"))
-    if len(set(pins)) != 1:
-        raise AssertionError(f"hf-space.yml must pin exactly one deployer SHA, found {pins}")
-    return pins[0]
+    reader = ROOT / ".github" / "scripts" / "read_publisher_pin.py"
+    return runpy.run_path(str(reader))["read_pin"](DEPLOY_WORKFLOW.read_text(encoding="utf-8"))
 
 
 def create_commit_calls(source: str) -> list[ast.Call]:
