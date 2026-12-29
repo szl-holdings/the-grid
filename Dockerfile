@@ -4,7 +4,7 @@
 # Base image pinned by OCI index digest (python:3.12-slim = 3.12.14-slim-trixie,
 # resolved from registry-1.docker.io on 2026-09-29). Dependabot's docker
 # ecosystem (.github/dependabot.yml) proposes digest bumps.
-FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
 WORKDIR /app
 # Every COPY source below is the Space deploy set: the reusable deployer
 # (.github/workflows/hf-space.yml) derives the files it publishes from these lines.
