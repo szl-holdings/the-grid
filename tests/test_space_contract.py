@@ -8,6 +8,7 @@ deployer uses (see .github/workflows/publication-contract.yml).
 from __future__ import annotations
 
 import ast
+import runpy
 import json
 import re
 import subprocess
@@ -153,6 +154,22 @@ class DeployWorkflowContract(unittest.TestCase):
         self.assertRegex(self.job["uses"], rf"^{re.escape(REUSABLE)}@[0-9a-f]{{40}}$")
         presentation = json.loads(PRESENTATION.read_text(encoding="utf-8"))
         self.assertEqual(presentation["cards"][0]["publisher_reusable"], self.job["uses"])
+
+    def test_bootstrap_pin_matches_the_yaml_job_and_rejects_ambiguous_input(self) -> None:
+        helper = ROOT / ".github" / "scripts" / "read_publisher_pin.py"
+        read_pin = runpy.run_path(str(helper))["read_pin"]
+        text = DEPLOY_WORKFLOW.read_text(encoding="utf-8")
+        self.assertEqual(read_pin(text), self.job["uses"].split("@")[1])
+        line = f"    uses: {REUSABLE}@" + "a" * 40
+        self.assertEqual(read_pin(line), "a" * 40)
+        for bad in (
+            "", "# " + line, line + "a", line[:-1], line.upper(),
+            line.replace("szl-holdings/", "other/"),
+            line.replace("-the-grid.yml", ".yml"),
+            line + "\n" + line, line + "\n    uses: other/repo@main",
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                read_pin(bad)
 
     def test_dedicated_publisher_updates_are_reviewed_separately(self) -> None:
         config = yaml.safe_load((ROOT / ".github" / "dependabot.yml").read_text(encoding="utf-8"))

@@ -43,8 +43,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          PIN="$(grep -oE 'reusable-hf-deploy\.yml@[0-9a-f]{40}' .github/workflows/hf-space.yml | cut -d@ -f2)"
-          test "$(printf '%s\n' "$PIN" | grep -c .)" -eq 1
+          PIN="$(python3 -I -B .github/scripts/read_publisher_pin.py)"
           TOOLS="$RUNNER_TEMP/tools"
           git init -q "$TOOLS"
           git -C "$TOOLS" remote add origin "${GITHUB_SERVER_URL}/szl-holdings/.github.git"
