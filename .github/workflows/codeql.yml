@@ -11,7 +11,7 @@ permissions:
 jobs:
   analyze:
     # Org reusable workflow, SHA-pinned per pin-check.yml (szl-holdings/.github@main as of 2026-09-25).
-    uses: szl-holdings/.github/.github/workflows/reusable-codeql.yml@0d8b6d2f2f4296ba95d21fcb11d279313fded790
+    uses: szl-holdings/.github/.github/workflows/reusable-codeql.yml@d82ce3a70de2f7194b127c761be4a15c0e1da2d5
     permissions:
       actions: read
       contents: read
