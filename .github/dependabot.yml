@@ -16,6 +16,7 @@ updates:
         # upgrades separate so the publication contract can vet each revision.
         exclude-patterns:
           - "szl-holdings/.github/.github/workflows/reusable-hf-deploy.yml"
+          - "szl-holdings/.github/.github/workflows/reusable-hf-deploy-the-grid.yml"
         patterns:
           - "*"
 
